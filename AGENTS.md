@@ -5,11 +5,21 @@ guidance for this project; it does not assume any relationship to other projects
 
 ## Project layout
 
-Five Maven modules, layered:
+Maven modules, layered:
 
 `asciidoc-core` (data model) → `asciidoc-converters` (HTML/SVG/Text rendering) →
-`asciidoc-docx` (DOCX output) → `asciidoc-compiler` (high-level API + PNG export) →
+`asciidoc-docx-sources` (flavor-neutral DOCX converter sources, never published) →
+`asciidoc-docx` / `asciidoc-docx17` (DOCX output, docx4j 11 / docx4j 17 flavors) →
+`asciidoc-compiler` (docx-free high-level API + PNG export) →
 `asciidoc-preview` (AsciidoctorJ extension).
+
+The DOCX converters are authored once in `asciidoc-docx-sources` and compiled into BOTH
+flavor artifacts via `build-helper-maven-plugin add-source`/`add-test-source` — each flavor
+against its own docx4j. The two flavors expose the same FQCN
+`pro.verron.asciidoc.docx.DocxCompiler` and never coexist (same as docx4j itself).
+The compiler carries NO docx4j-typed entry points; changes to the docx converters are
+authored in `asciidoc-docx-sources` only — never mirror them between flavors
+(ADR `002-flavor-agnostic-docx-conversion.adoc`).
 
 ## General development standards
 

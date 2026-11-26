@@ -44,18 +44,33 @@ graph TD
     subgraph AsciiDoc Parent
         core[asciidoc-core]
         conv[asciidoc-converters]
-        docx[asciidoc-docx]
-        comp[asciidoc-compiler]
+        src[asciidoc-docx-sources<br/>(flavor-neutral, never published)]
+        docx11[asciidoc-docx<br/>(docx4j 11)]
+        docx17[asciidoc-docx17<br/>(docx4j 17)]
+        comp[asciidoc-compiler<br/>(docx-free)]
         ext[asciidoc-preview]
     end
 
     conv --> core
-    docx --> core
+    src --> core
+    docx11 --> core
+    docx11 --> conv
+    docx17 --> core
+    docx17 --> conv
     comp --> core
     comp --> conv
-    comp --> docx
     ext --> comp
 ----
+
+The DOCX converters are authored once in `asciidoc-docx-sources` and compiled
+twice — once per docx4j flavor — by `build-helper-maven-plugin add-source`.
+Pick exactly one flavor artifact: `asciidoc-docx` (docx4j 11) or
+`asciidoc-docx17` (docx4j 17). Both expose the same fully-qualified
+`pro.verron.asciidoc.docx.DocxCompiler` facade carrying the docx4j-typed
+entry points (`toDocx`, `toModel(WordprocessingMLPackage)`,
+`toAsciidoc(WordprocessingMLPackage)`) that used to live on
+`AsciiDocCompiler`. The compiler itself is docx4j-free since 4.1.0; see
+link:adr/002-flavor-agnostic-docx-conversion.adoc[ADR 002].
 
 == Documentation
 

@@ -17,7 +17,9 @@
     <modules>
         <module>asciidoc-core</module>
         <module>asciidoc-converters</module>
+        <module>asciidoc-docx-sources</module>
         <module>asciidoc-docx</module>
+        <module>asciidoc-docx17</module>
         <module>asciidoc-compiler</module>
         <module>asciidoc-preview</module>
     </modules>

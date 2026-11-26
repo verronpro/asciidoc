@@ -23,10 +23,6 @@
             <artifactId>asciidoc-converters</artifactId>
         </dependency>
         <dependency>
-            <groupId>pro.verron.asciidoc</groupId>
-            <artifactId>asciidoc-docx</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.apache.xmlgraphics</groupId>
             <artifactId>batik-transcoder</artifactId>
         </dependency>

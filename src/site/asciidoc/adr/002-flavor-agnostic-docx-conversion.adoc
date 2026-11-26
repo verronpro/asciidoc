@@ -1,0 +1,66 @@
+= ADR 002: docx4j Flavor-Agnostic DOCX Conversion
+
+== Status
+
+Accepted (2026-11-27)
+
+== Context
+
+The `asciidoc-docx` module was pinned to the docx4j 11.x line (11.5.14). Its main
+consumers — office-stamper's two providers (`officestamper-docx4j11`,
+`officestamper-docx4j17`) — each need an asciidoc compiled against *their* docx4j
+flavor. Because the docx4j 11 and 17 artifacts expose the same `org.docx4j.*` FQCNs
+but differ in JAXB objects artifact and JPMS module names
+(`org.docx4j.openxml_objects` vs `org.docx4j.generated_objects`), a single
+asciidoc-docx artifact could not serve both: office-stamper's docx4j17 test suite
+had to run on the classpath (`useModulePath=false`) solely because the transitive
+asciidoc-docx module required a docx4j-11 module name that does not exist in the
+docx4j 17 graph.
+
+`AsciiDocCompiler` leaked docx4j types through seven public statics
+(`toDocx(String|AsciiDocModel)`, `toAsciidoc(WordprocessingMLPackage, ...)`,
+`toModel(WordprocessingMLPackage, ...)`), forcing `asciidoc-compiler`,
+`asciidoc-preview` and every consumer to drag docx4j transitively even when only
+the docx-free entry points (`toModel(String)`, `toSvg`, `toHtml`, `toImage`) were
+used.
+
+== Decision
+
+1. *The compiler becomes docx4j-free.* `AsciiDocCompiler` keeps only the
+   docx-free entry points; the seven docx4j-typed methods move out of it.
+   `asciidoc-compiler` no longer depends on `asciidoc-docx`, and
+   `asciidoc-preview` loses its transitive docx4j.
+
+2. *The DOCX converters are authored once, compiled per flavor.* Their sources
+   live in a new `asciidoc-docx-sources` module (never installed, tested or
+   deployed; its docx4j 11 dependency exists for IDE resolution only). Two flavor
+   artifacts compile those sources via `build-helper-maven-plugin`
+   `add-source`/`add-test-source`:
+   - `asciidoc-docx` — docx4j 11 (artifact name kept for continuity);
+   - `asciidoc-docx17` — docx4j 17.
+   Consumers depend on exactly one flavor; the artifacts expose the same FQCNs
+   and never coexist, mirroring docx4j itself.
+
+3. *A per-flavor facade carries the moved entry points.* `DocxCompiler` (same
+   FQCN in both artifacts) provides `toDocx`, `toModel(WordprocessingMLPackage)`
+   and `toAsciidoc(WordprocessingMLPackage, ...)`, delegating to the shared
+   `AsciiDocToDocx` / `DocxToAsciiDoc` and the docx-free `AsciiDocParser` /
+   `AsciiDocToText`. Each flavor ships its own JPMS `module-info` requiring its
+   flavor's module names.
+
+4. *Breaking change, minor version.* The compiler's public API loses the seven
+   methods; version moves 4.0.1-SNAPSHOT → 4.1.0-SNAPSHOT. Docx4j11 consumers
+   migrate by switching imports from `AsciiDocCompiler` to `DocxCompiler`
+   (signatures identical) and depending on `asciidoc-docx` directly.
+
+== Consequences
+
+- office-stamper's docx4j17 provider test suite runs fully modular
+  (`useModulePath=false` removed): the suite resolves `pro.verron.asciidoc.docx17`
+  on the module path, whose transitive graph carries docx4j-17 module names.
+- The docx converter test suite (19 tests) executes twice across the reactor —
+  once per flavor — from a single authored source tree.
+- New DOCX converter work happens ONLY in `asciidoc-docx-sources`; mirroring
+  changes between flavors is a defect.
+- A docx4j-free DOCX implementation (a third flavor compiled from the same
+  sources) remains possible without further API change, but is not pursued now.
