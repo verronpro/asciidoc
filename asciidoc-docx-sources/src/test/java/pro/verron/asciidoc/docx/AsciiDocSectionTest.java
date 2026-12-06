@@ -6,6 +6,7 @@ import org.docx4j.openpackaging.parts.WordprocessingML.HeaderPart;
 import org.docx4j.wml.STBorder;
 import org.docx4j.wml.STPageBorderOffset;
 import org.docx4j.wml.STPageOrientation;
+import org.docx4j.wml.STVerticalJc;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import pro.verron.asciidoc.core.AsciiDocParser;
@@ -405,6 +406,48 @@ public class AsciiDocSectionTest {
         var stabilized = toText(toDocx(rendered), true);
         assertEquals(rendered.stripTrailing(), stabilized.stripTrailing(),
                 "The header-kind round-trip should be a fixed point");
+    }
+
+    @Test
+    @DisplayName("Misc layout sectPr children should round-trip through DOCX")
+    void miscLayoutSectionChildrenRoundTripThroughDocx() {
+        var source = """
+                [section-properties]
+                --
+                paperSrc={first=1, other=2}
+                rtlGutter=true
+                textDirection=btLr
+                vAlign=center
+                --
+
+                Content
+                """;
+        var pkg = toDocx(source);
+        var sectPr = pkg.getMainDocumentPart()
+                        .getJaxbElement()
+                        .getBody()
+                        .getSectPr();
+
+        assertEquals(STVerticalJc.CENTER, sectPr.getVAlign()
+                                                 .getVal(), "vAlign should be applied");
+        assertEquals("btLr", sectPr.getTextDirection()
+                                   .getVal(), "textDirection should be applied");
+        assertEquals(BigInteger.ONE, sectPr.getPaperSrc()
+                                           .getFirst(), "The first paper source should be applied");
+        assertEquals(BigInteger.TWO, sectPr.getPaperSrc()
+                                           .getOther(), "The other paper source should be applied");
+        assertTrue(sectPr.getRtlGutter()
+                         .isVal(), "rtlGutter should be applied");
+
+        var rendered = toText(pkg, true);
+        assertTrue(rendered.contains("paperSrc={first=1, other=2}"), rendered);
+        assertTrue(rendered.contains("rtlGutter=true"), rendered);
+        assertTrue(rendered.contains("textDirection=btLr"), rendered);
+        assertTrue(rendered.contains("vAlign=center"), rendered);
+
+        var stabilized = toText(toDocx(rendered), true);
+        assertEquals(rendered.stripTrailing(), stabilized.stripTrailing(),
+                "The misc layout round-trip should be a fixed point");
     }
 
     /// Renders a DOCX package back to AsciiDoc text, the way consumers compare

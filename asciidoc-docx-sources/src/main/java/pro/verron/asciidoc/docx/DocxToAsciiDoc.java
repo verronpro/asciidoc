@@ -512,6 +512,18 @@ public final class DocxToAsciiDoc implements Function<WordprocessingMLPackage, A
         ofNullable(sectPr.getType()).map(SectPr.Type::getVal).ifPresent(t -> map.put("type", t));
         ofNullable(sectPr.getTitlePg()).filter(BooleanDefaultTrue::isVal)
                 .ifPresent(_ -> map.put("titlePg", true));
+        ofNullable(sectPr.getVAlign()).map(CTVerticalJc::getVal).map(STVerticalJc::value)
+                .ifPresent(v -> map.put("vAlign", v));
+        ofNullable(sectPr.getTextDirection()).map(TextDirection::getVal)
+                .ifPresent(d -> map.put("textDirection", d));
+        ofNullable(sectPr.getPaperSrc()).ifPresent(p -> {
+            var psmap = new TreeMap<String, Object>();
+            ofNullable(p.getFirst()).ifPresent(f -> psmap.put("first", f));
+            ofNullable(p.getOther()).ifPresent(o -> psmap.put("other", o));
+            if (!psmap.isEmpty()) map.put("paperSrc", psmap);
+        });
+        ofNullable(sectPr.getRtlGutter()).filter(BooleanDefaultTrue::isVal)
+                .ifPresent(_ -> map.put("rtlGutter", true));
         return map;
     }
 

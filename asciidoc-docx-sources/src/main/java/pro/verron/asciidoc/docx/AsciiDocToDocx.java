@@ -38,7 +38,7 @@ import java.util.function.Function;
 public final class AsciiDocToDocx implements Function<AsciiDocModel, WordprocessingMLPackage> {
     private static final Logger log = LoggerFactory.getLogger(AsciiDocToDocx.class);
     private static final List<String> KNOWN_SECTIONS = List.of("pgSz", "pgMar", "cols", "docGrid", "type",
-            "titlePg", "pgBorders", "bidi");
+            "titlePg", "pgBorders", "bidi", "vAlign", "textDirection", "paperSrc", "rtlGutter");
     private int headerCount = 1;
     private int footerCount = 1;
     private final Map<String, Object> pendingSectionProperties = new TreeMap<>();
@@ -440,6 +440,40 @@ public final class AsciiDocToDocx implements Function<AsciiDocModel, Wordprocess
                         var ct = new BooleanDefaultTrue();
                         ct.setVal(true);
                         sectPr.setBidi(ct);
+                    }
+                }
+                case "vAlign" -> {
+                    var ct = sectPr.getVAlign();
+                    if (ct == null) {
+                        ct = factory.createCTVerticalJc();
+                        sectPr.setVAlign(ct);
+                    }
+                    ct.setVal(STVerticalJc.fromValue(String.valueOf(value)));
+                }
+                case "textDirection" -> {
+                    var ct = sectPr.getTextDirection();
+                    if (ct == null) {
+                        ct = factory.createTextDirection();
+                        sectPr.setTextDirection(ct);
+                    }
+                    ct.setVal(String.valueOf(value));
+                }
+                case "paperSrc" -> {
+                    if (!(value instanceof Map<?, ?> ps))
+                        throw new IllegalArgumentException("paperSrc must be a map");
+                    var ct = sectPr.getPaperSrc();
+                    if (ct == null) {
+                        ct = factory.createCTPaperSource();
+                        sectPr.setPaperSrc(ct);
+                    }
+                    bigInt(ps, "first").ifPresent(ct::setFirst);
+                    bigInt(ps, "other").ifPresent(ct::setOther);
+                }
+                case "rtlGutter" -> {
+                    if (Boolean.TRUE.equals(value)) {
+                        var ct = new BooleanDefaultTrue();
+                        ct.setVal(true);
+                        sectPr.setRtlGutter(ct);
                     }
                 }
                 default -> log.warn("Ignoring unsupported [section-properties] entry: {}", key);
