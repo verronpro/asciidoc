@@ -39,3 +39,12 @@ jobs:
           path: 'target/staging'
 
       - uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    uses: verronpro/maven-skin/.github/workflows/indexnow.yml@main
+    with:
+      host: asciidoc.verron.pro
+      key: bbb18b8254e8a80e8db092a94f98f64f
+      sitemap: https://asciidoc.verron.pro/sitemap.xml
