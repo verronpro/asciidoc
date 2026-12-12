@@ -19,7 +19,7 @@
     </description>
 
     <properties>
-        <docx4j17.version>17.0.2</docx4j17.version>
+        <docx4j17.version>17.3.8</docx4j17.version>
     </properties>
 
     <dependencies>
