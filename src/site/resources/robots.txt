@@ -1,1 +1,9 @@
+User-agent: *
+Disallow: /*apidocs/
+Disallow: /*jacoco/
+Disallow: /*testapidocs/
+Disallow: /*surefire.html
+Disallow: /*project-reports.html
+Disallow: /ahrefs_*.html
+
 Sitemap: https://asciidoc.verron.pro/sitemap.xml
