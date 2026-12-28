@@ -32,6 +32,11 @@ jobs:
 
       - run: mvn -B -ntp clean verify site site:stage -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120
 
+      - name: Enhance generated report pages
+        run: >-
+          mvn -B -ntp -N pro.verron:maven-skin-reports:1.0.0:enhance
+          -DskinReports.siteUrl=https://asciidoc.verron.pro
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
