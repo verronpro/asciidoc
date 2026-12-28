@@ -3,6 +3,15 @@ name: Deploy Site
 on:
   push:
     branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      pitest:
+        description: 'Pitest mode for this deploy'
+        type: choice
+        options: [preserve, always, never]
+        default: preserve
+  schedule:
+    - cron: '17 3 * * 1'
 
 permissions:
   contents: read
@@ -11,45 +20,12 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-java@v6
-        with:
-          java-version: 25
-          distribution: 'temurin'
-          cache: 'maven'
-
-      - run: mvn -B -ntp clean verify site site:stage -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=120
-
-      - name: Enhance generated report pages
-        run: >-
-          mvn -B -ntp -N pro.verron:maven-skin-reports:1.0.0:enhance
-          -DskinReports.siteUrl=https://asciidoc.verron.pro
-
-      - uses: actions/configure-pages@v6
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: 'target/staging'
-
-      - uses: actions/deploy-pages@v5
-
-  indexnow:
-    needs: deploy
-    if: github.ref == 'refs/heads/main'
-    uses: verronpro/maven-skin/.github/workflows/indexnow.yml@main
+  site:
+    uses: verronpro/maven-skin/.github/workflows/site-pages.yml@main
     with:
       host: asciidoc.verron.pro
-      key: bbb18b8254e8a80e8db092a94f98f64f
-      sitemap: https://asciidoc.verron.pro/sitemap.xml
+      indexnow_key: bbb18b8254e8a80e8db092a94f98f64f
+      pitest: ${{ inputs.pitest || (github.event_name == 'schedule' && 'always') || 'preserve' }}
