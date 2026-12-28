@@ -44,10 +44,10 @@ graph TD
     subgraph AsciiDoc Parent
         core[asciidoc-core]
         conv[asciidoc-converters]
-        src[asciidoc-docx-sources<br/>(flavor-neutral, never published)]
-        docx11[asciidoc-docx<br/>(docx4j 11)]
-        docx17[asciidoc-docx17<br/>(docx4j 17)]
-        comp[asciidoc-compiler<br/>(docx-free)]
+        src["asciidoc-docx-sources<br/>(flavor-neutral, never published)"]
+        docx11["asciidoc-docx<br/>(docx4j 11)"]
+        docx17["asciidoc-docx17<br/>(docx4j 17)"]
+        comp["asciidoc-compiler<br/>(docx-free)"]
         ext[asciidoc-preview]
     end
 
