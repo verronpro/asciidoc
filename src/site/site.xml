@@ -6,24 +6,13 @@
   <skin>
     <groupId>pro.verron</groupId>
     <artifactId>maven-skin</artifactId>
-    <version>1.0.17</version>
+    <version>1.0.18</version>
   </skin>
 
   <custom>
     <social>
       <twitterSite>@j_verron</twitterSite>
     </social>
-    <analytics>
-      <ahrefsKey>NrIzaPLzGmRdnukJ6UpIuA</ahrefsKey>
-    </analytics>
-    <ecosystem>
-      <title>Ecosystem</title>
-      <link href="https://office-stamper.verron.pro" label="Office-stamper"/>
-      <link href="https://asciidoc.verron.pro" label="AsciiDoc Tools"/>
-      <link href="https://imageio.verron.pro" label="ImageIO Tools"/>
-      <link href="https://maven-skin.verron.pro" label="Maven Skin"/>
-      <link href="https://verron.pro/projects.html" label="All projects"/>
-    </ecosystem>
   </custom>
 
   <body>
@@ -34,18 +23,22 @@
 
     <menu name="Documentation">
       <item name="Home" href="index.html"/>
+      <item name="Getting Started" href="getting-started.html"/>
+      <item name="Features" href="features.html"/>
       <item name="Release Notes" href="release-notes.html"/>
+      <item name="Contributing" href="contributing.html"/>
+      <item name="Examples" href="examples.html">
+        <item name="Basic Word" href="examples/preview-scenes/basic-word.html"/>
+        <item name="Basic GDocs" href="examples/preview-scenes/google-docs.html"/>
+      </item>
+      <item name="About" href="about.html"/>
       <item name="Font Requirements" href="font-requirements.html"/>
       <item name="Snapshot Testing" href="snapshot-testing.html"/>
-      <item name="ADR-001"  href="adr/001-asciidoc-preview-schema.html"/>
-    </menu>
-
-    <menu name="Examples">
-      <item name="Basic Word" href="examples/preview-scenes/basic-word.html"/>
-      <item name="Basic GDocs" href="examples/preview-scenes/google-docs.html"/>
+      <item name="ADR-001" href="adr/001-asciidoc-preview-schema.html"/>
     </menu>
 
     <menu ref="modules"/>
+    <menu name="Reports" ref="reports"/>
 
     <menu name="Community">
       <item name="GitHub" href="https://github.com/verronpro/asciidoc"/>

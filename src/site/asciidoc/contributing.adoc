@@ -1,0 +1,27 @@
+= Contributing
+
+Contributions are welcome. Source, issue tracker and discussions are on
+https://github.com/verronpro/asciidoc[GitHub].
+
+== Building and testing
+
+[source,bash]
+----
+mvn verify
+----
+
+Java 25 and Maven 3.9+ are required. The build compiles the flavor-neutral
+`asciidoc-docx-sources` into both `asciidoc-docx` (docx4j 11) and
+`asciidoc-docx17` (docx4j 17); changes to DOCX conversion must pass both flavors.
+
+== Documentation
+
+Site sources live under `src/site/asciidoc/` and each module's `src/site/`; the
+site is generated with `mvn verify site site:stage` and published on every push to
+`main`. Generated Javadoc, test Javadoc and JaCoCo pages receive canonical URLs
+from `maven-skin-reports` after staging.
+
+== Reporting issues
+
+Use https://github.com/verronpro/asciidoc/issues[Issues] with a minimal AsciiDoc
+or DOCX sample, the module and version used, and the expected versus actual output.

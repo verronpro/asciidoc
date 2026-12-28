@@ -4,6 +4,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>pro.verron</groupId>
+        <artifactId>verron-parent</artifactId>
+        <version>1.0.2</version>
+        <relativePath/>
+    </parent>
+
     <name>Verron.pro AsciiDoc Tools</name>
     <groupId>pro.verron.asciidoc</groupId>
     <artifactId>asciidoc</artifactId>
@@ -133,7 +140,7 @@
                                     <artifactItem>
                                         <groupId>pro.verron</groupId>
                                         <artifactId>maven-skin</artifactId>
-                                        <version>1.0.17</version>
+                                        <version>1.0.18</version>
                                         <outputDirectory>
                                             ${project.build.directory}/unpacked-css
                                         </outputDirectory>
@@ -398,14 +405,6 @@
         </dependencies>
     </dependencyManagement>
 
-    <reporting>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-project-info-reports-plugin</artifactId>
-            </plugin>
-        </plugins>
-    </reporting>
 
     <profiles>
         <profile>

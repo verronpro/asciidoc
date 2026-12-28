@@ -1,0 +1,42 @@
+= Features
+
+A modular toolkit for reading, converting and rendering AsciiDoc in Java.
+
+== Core capabilities
+
+* **Bidirectional DOCX conversion** — AsciiDoc to DOCX and DOCX back to AsciiDoc,
+  including `AlternateContent` and `pict` elements.
+* **Multi-section documents** — a standalone `[section]` marker ends a document
+  section; `[section-properties]` carries page size, margins, orientation,
+  columns, borders and right-to-left layout so page setup round-trips losslessly.
+* **Header and footer inheritance** — per-section `[header]`, `[header-first]`,
+  `[footer]`, `[footer-even]` blocks mirror Word's "Link to Previous" semantics;
+  an empty block breaks inheritance.
+* **Lightweight rendering** — HTML, SVG and Text without a full Asciidoctor runtime.
+* **PNG export** — rasterize SVG output at a chosen DPI and background.
+* **Documentation previews** — an AsciidoctorJ extension for embedding previews.
+* **SVG iconography** — built-in SVG icons and an `Icon` enum.
+
+== Module map
+
+[cols="1,3"]
+|===
+| Module | Responsibility
+
+| link:asciidoc-core/index.html[asciidoc-core]
+| Data model and parsing
+
+| link:asciidoc-converters/index.html[asciidoc-converters]
+| Lightweight HTML, SVG and Text rendering
+
+| link:asciidoc-docx/index.html[asciidoc-docx] / link:asciidoc-docx17/index.html[asciidoc-docx17]
+| DOCX conversion (docx4j 11 or 17)
+
+| link:asciidoc-compiler/index.html[asciidoc-compiler]
+| Docx4j-free compiler facade and PNG export
+
+| link:asciidoc-preview/index.html[asciidoc-preview]
+| AsciidoctorJ preview extension
+|===
+
+See link:getting-started.html[Getting Started] for coordinates and a first example.

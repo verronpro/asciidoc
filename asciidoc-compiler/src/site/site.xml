@@ -6,21 +6,13 @@
     <skin>
         <groupId>pro.verron</groupId>
         <artifactId>maven-skin</artifactId>
-        <version>1.0.17</version>
+        <version>1.0.18</version>
     </skin>
 
   <custom>
     <social>
       <twitterSite>@j_verron</twitterSite>
     </social>
-    <ecosystem>
-      <title>Ecosystem</title>
-      <link href="https://office-stamper.verron.pro" label="Office-stamper"/>
-      <link href="https://asciidoc.verron.pro" label="AsciiDoc Tools"/>
-      <link href="https://imageio.verron.pro" label="ImageIO Tools"/>
-      <link href="https://maven-skin.verron.pro" label="Maven Skin"/>
-      <link href="https://verron.pro/projects.html" label="All projects"/>
-    </ecosystem>
   </custom>
     <body>
         <links>
@@ -43,7 +35,4 @@
         <menu name="Reports" ref="reports"/>
     </body>
 
-    <edit>https://github.com/verronpro/asciidoc.git</edit>
-    <publishDate/>
-    <version/>
 </site>

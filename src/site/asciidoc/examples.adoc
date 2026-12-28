@@ -1,0 +1,38 @@
+= Examples
+
+Runnable examples and preview scenes live in the repository and in the module
+documentation.
+
+== Preview scenes
+
+The documentation previews render representative AsciiDoc inputs:
+
+* link:examples/preview-scenes/basic-word.html[Basic Word] — a Word-style document
+  with headings, lists and inline formatting.
+* link:examples/preview-scenes/google-docs.html[Basic GDocs] — a Google Docs-style
+  document with a different section layout.
+
+== Rendering with the compiler
+
+[source,java]
+----
+String asciidoc = """
+        = Invoice
+        :doctype: article
+
+        == Items
+
+        * Widget — 2
+        """;
+
+String html = AsciiDocCompiler.toHtml(asciidoc);
+AsciiDocCompiler.toImage(asciidoc, Path.of("invoice.png"));
+----
+
+== Architecture decisions
+
+* link:adr/001-asciidoc-preview-schema.html[ADR 001] — preview schema.
+* link:adr/002-flavor-agnostic-docx-conversion.html[ADR 002] — shared DOCX
+  sources compiled for both docx4j flavors.
+* link:snapshot-testing.html[Snapshot Testing] — how rendered output is pinned.
+* link:font-requirements.html[Font Requirements] — fonts needed for exact PNG output.

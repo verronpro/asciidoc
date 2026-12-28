@@ -1,0 +1,20 @@
+= About AsciiDoc Tools
+
+AsciiDoc Tools is a set of Java libraries that bridge AsciiDoc and Microsoft Word
+DOCX, and render AsciiDoc to HTML, SVG and PNG without a full Asciidoctor runtime.
+
+It grew out of https://office-stamper.verron.pro[Office-stamper] to share document
+conversion and preview machinery across projects, and is designed to be used
+module by module — from the docx4j-free core and converters up to the compiler
+and AsciidoctorJ preview extension.
+
+== Author and license
+
+Maintained by Joseph Verron — https://verron.pro/about.html[About Me].
+Released under the MIT License.
+
+== Related projects
+
+* https://office-stamper.verron.pro[Office-stamper] — DOCX template stamping
+* https://imageio.verron.pro[ImageIO Tools] — SVG/EMF/WMF ImageIO plugins
+* https://maven-skin.verron.pro[Maven Skin] — the documentation skin used by this site

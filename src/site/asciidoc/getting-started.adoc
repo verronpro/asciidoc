@@ -1,0 +1,52 @@
+= Getting Started
+
+The AsciiDoc modules are Java 25 libraries. Pick the artifacts you need from the
+`pro.verron.asciidoc` group; every module is published to Maven Central.
+
+== Prerequisites
+
+* JDK 25 (`maven.compiler.release=25`)
+* Apache Maven 3.9+ when building from source
+
+== Add the dependencies
+
+For lightweight HTML/SVG rendering and the high-level compiler API:
+
+[source,xml]
+----
+<dependency>
+    <groupId>pro.verron.asciidoc</groupId>
+    <artifactId>asciidoc-compiler</artifactId>
+    <version>4.1.0</version>
+</dependency>
+----
+
+For DOCX conversion, add **exactly one** docx4j flavor alongside `asciidoc-core`:
+`asciidoc-docx` (docx4j 11) or `asciidoc-docx17` (docx4j 17). Both expose the same
+`pro.verron.asciidoc.docx.DocxCompiler` facade; see
+link:adr/002-flavor-agnostic-docx-conversion.html[ADR 002].
+
+== Render your first document
+
+[source,java]
+----
+import pro.verron.asciidoc.compiler.AsciiDocCompiler;
+
+String html = AsciiDocCompiler.toHtml("= Hello\n\nA *bold* paragraph.");
+String svg = AsciiDocCompiler.toSvg(html);
+----
+
+`AsciiDocCompiler` also parses to `AsciiDocModel` (`toModel`), converts back to
+AsciiDoc (`toAsciidoc`), and exports SVG to PNG (`saveSvgAsImage`).
+
+== Build from source
+
+[source,bash]
+----
+git clone https://github.com/verronpro/asciidoc.git
+cd asciidoc
+mvn install
+----
+
+Next: link:features.html[Features], link:examples.html[Examples], or the
+link:release-notes.html[Release Notes].
