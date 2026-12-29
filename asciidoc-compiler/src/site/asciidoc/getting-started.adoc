@@ -1,12 +1,11 @@
 = Getting Started
 
-This guide gets `asciidoc-compiler` working in a project: add the dependency, build
-from source, and run your first compile to an image.
+Add `asciidoc-compiler` and run your first Docx4J-free conversion to PNG.
 
 == Prerequisites
 
-* A JDK matching the project baseline: **Java 25** (set via `maven.compiler.release`).
-* **Apache Maven 3.9+** (or the project's Maven wrapper, if present).
+* **Java 25** (`maven.compiler.release`).
+* **Apache Maven 3.9+**.
 
 == Add the dependency
 
@@ -15,9 +14,12 @@ from source, and run your first compile to an image.
 <dependency>
     <groupId>pro.verron.asciidoc</groupId>
     <artifactId>asciidoc-compiler</artifactId>
-    <version>${project.version}</version>
+    <version>4.1.0</version>
 </dependency>
 ----
+
+The compiler brings `asciidoc-core`, `asciidoc-converters` and Batik — no Docx4J. For
+DOCX conversion, pick `asciidoc-docx` or `asciidoc-docx17` instead (or alongside it).
 
 == Build from source
 
@@ -30,20 +32,23 @@ mvn install
 
 == Compile your first document to PNG
 
+`AsciiDocCompiler` has a private constructor; all entry points are static:
+
 [source,java]
 ----
+import java.nio.file.Path;
 import pro.verron.asciidoc.compiler.AsciiDocCompiler;
-import pro.verron.asciidoc.compiler.Theme;
 
-AsciiDocCompiler compiler = new AsciiDocCompiler();
-Path pngPath = compiler.compileToPng("source.adoc", "output.png", 300, Theme.WORD);
+String source = "Some *bold* text";
+Path pngPath = Path.of("output.png");
+AsciiDocCompiler.toImage(source, pngPath);
 ----
 
-This renders `source.adoc` to a 300 DPI PNG styled like Microsoft Word, using Apache
-Batik for the export.
+`toImage` renders the SVG produced by `asciidoc-converters` and rasterizes it with
+Apache Batik at 96 DPI.
 
 == Where to go next
 
-* xref:features.adoc[Features] — the unified API, image export, and theming in detail.
-* xref:examples.adoc[Examples] — more compile scenarios.
-* xref:index.adoc[Overview] — the module README and links to the full documentation.
+* xref:features.adoc[Features] — the static API and rasterization options.
+* xref:examples.adoc[Examples] — model, HTML, SVG and PNG snippets.
+* xref:index.adoc[Overview] — why this module is Docx4J-free.

@@ -1,1 +1,46 @@
-include::../../../README.adoc[]
+= AsciiDoc Core
+
+The immutable `AsciiDocModel` and its parser: the one place where raw AsciiDoc text is
+turned into structured blocks, inlines, attributes and comments.
+
+xref:getting-started.adoc[Get started] xref:features.adoc[Features]
+
+`pro.verron.asciidoc:asciidoc-core` · MIT License · link:../index.html[All modules]
+
+== Why this module exists
+
+Every renderer and DOCX converter in AsciiDoc Tools needs the same view of a document.
+Putting the model and parser in a dependency-free artifact (only `org.jspecify`) lets
+`asciidoc-converters`, `asciidoc-compiler`, `asciidoc-docx` and `asciidoc-preview` share
+one representation instead of each interpreting AsciiDoc syntax on its own. The parent
+project is the aggregator; this module is the foundation the others build on.
+
+It is deliberately *not* a full Asciidoctor parser: there are no includes, conditionals,
+attribute substitutions or full macro evaluations. It covers the syntax needed to
+convert, inspect and preview template fragments.
+
+== What it does
+
+* *Entry point*: `AsciiDocParser.parse(String)` (and `apply(String)`) returns an
+  `AsciiDocModel` with `getBlocks()`, `getAttributes()` and `getAttribute(...)`.
+* *Structure*: a hand-written line/stack scanner builds sealed `Block` types
+  (`Heading`, `Paragraph`, `OrderedList`, `UnorderedList`, `Table`, `QuoteBlock`,
+  `CodeBlock`, `ImageBlock`, `MacroBlock`, `OpenBlock`, `Break`, `CommentBlock`,
+  `SectionBreak`) and sealed `Inline` types (`Text`, `Bold`, `Italic`, `Link`,
+  `ImageInline`, `Styled`, `Sub`, `Sup`, `Tab`, `MacroInline`).
+* *Document metadata*: `:attribute:` declarations and the `[section]` marker, which
+  produces a `SectionBreak` for multi-section documents.
+* *Boundaries*: no Docx4J, no Batik, no rendering — see `asciidoc-converters` for output.
+
+[source,java]
+----
+AsciiDocModel model = AsciiDocParser.parse("Some *bold* text");
+List<Block> blocks = model.getBlocks();
+----
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the dependency and parse a document.
+* xref:features.adoc[Features] — model types and supported syntax.
+* xref:examples.adoc[Examples] — working with blocks, attributes and comments.
+

@@ -1,1 +1,47 @@
-include::../../../README.adoc[]
+= AsciiDoc Tools
+
+A modular, Java 25 toolkit for parsing a practical subset of AsciiDoc and turning it into
+HTML, SVG, PNG, text or WordprocessingML — built for document generation, not as a
+replacement for Asciidoctor.
+
+xref:getting-started.adoc[Get started] xref:adr/002-flavor-agnostic-docx-conversion.adoc[Architecture decision]
+
+`pro.verron.asciidoc` · POM aggregator · MIT License
+
+== Why this project exists
+
+Office-stamper and its documentation need to move small, well-defined AsciiDoc fragments
+between editor previews, rendered images and Word documents without embedding a full
+Asciidoctor/JRuby pipeline or coupling every consumer to a specific Docx4J version. This
+repository splits that work into focused libraries: a shared model and parser, pure
+renderers, a docx4j-free compiler, two Docx4J DOCX flavors and an AsciidoctorJ preview
+extension.
+
+The root artifact is a `pom` that carries the build, dependency management and site; it
+publishes no jar. Since 4.1.0 the compiler is Docx4J-free and the DOCX entry points live
+on a per-flavor `DocxCompiler` facade (link:adr/002-flavor-agnostic-docx-conversion.adoc[ADR 002]).
+
+== Choose the module you need
+
+* link:asciidoc-core/index.html[`asciidoc-core`] — the immutable model and parser;
+  start here if you need to inspect AsciiDoc structure.
+* link:asciidoc-converters/index.html[`asciidoc-converters`] — HTML, text and themed SVG
+  rendering from that model.
+* link:asciidoc-compiler/index.html[`asciidoc-compiler`] — static facade plus Batik PNG
+  export, without Docx4J.
+* link:asciidoc-docx/index.html[`asciidoc-docx`] — bidirectional DOCX conversion on
+  Docx4J 11 (or `asciidoc-docx17` for Docx4J 17.3.8); pick exactly one flavor.
+* link:asciidoc-preview/index.html[`asciidoc-preview`] — `preview::[]` macro for
+  AsciidoctorJ documentation sites.
+
+Two additional modules are internal: `asciidoc-docx-sources` holds flavor-neutral DOCX
+sources compiled into both flavors, and is never installed or deployed.
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — coordinates and first conversion.
+* xref:features.adoc[Features] — supported syntax, multi-section documents, icons.
+* xref:examples.adoc[Examples] — conversions and preview scenes.
+* xref:font-requirements.adoc[Font Requirements] — fonts needed for SVG rendering.
+* xref:about.adoc[About] — author, license, and related projects.
+

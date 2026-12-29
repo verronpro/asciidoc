@@ -1,42 +1,35 @@
 // suppress inspection "AsciiDocLinkResolve" for whole file
-:ghos: https://github.com/verronpro/asciidoc
 :docs: https://asciidoc.verron.pro/asciidoc-docx
 :blog: https://verron.pro
 
-= AsciiDoc DOCX
+= AsciiDoc DOCX (Docx4J 11)
 
-The `asciidoc-docx` module provides bidirectional integration between AsciiDoc and Microsoft Word (DOCX) formats.
-It leverages Docx4J to map AsciiDoc structures to WordprocessingML and vice versa.
+Bidirectional AsciiDoc ↔ WordprocessingML conversion compiled against Docx4J 11 and
+exposed through the `DocxCompiler` facade.
 
-== Key Features
+== Why this module exists
 
-* **AsciiDoc to DOCX**: `AsciiDocToDocx` converts the AsciiDoc model to Docx4J `R` (Run) objects, preserving formatting.
-* **DOCX to AsciiDoc**: `DocxToAsciiDoc` converts Docx4J objects or full documents back to AsciiDoc text.
-* **Formatting Mapping**: Handles complex mapping of styles, bold, italic, and other inline formatting between the two formats.
+Docx4J 11 and 17 share class names but use different JAXB artifacts and JPMS module
+names. The DOCX converters are authored once in the internal `asciidoc-docx-sources`
+module and compiled into two flavors: this artifact for Docx4J 11 and `asciidoc-docx17`
+for Docx4J 17.3.8. Pick *exactly one* flavor on the classpath. DOCX conversion is not
+part of `asciidoc-compiler` since 4.1.0.
 
-== Quick Start
+== What it does
 
-[source,java]
-----
-AsciiDocModel model = ...;
-AsciiDocToDocx converter = new AsciiDocToDocx();
-List<Object> runs = converter.convert(model);
-----
+* `DocxCompiler.toDocx(...)`, `toModel(WordprocessingMLPackage)` and
+  `toAsciidoc(WordprocessingMLPackage)` are the Docx4J-typed entry points.
+* `AsciiDocToDocx.apply(AsciiDocModel)` returns a `WordprocessingMLPackage`;
+  `DocxToAsciiDoc.apply(...)` converts back to a model.
+* Supports headings, lists, nested tables, comments with text anchors, headers and
+  footers, footnotes and endnotes, `[section]` / `[section-properties]`,
+  `AlternateContent` and `pict` elements.
 
-== Maven Coordinates
-
-[source,xml]
-----
-<dependency>
-    <groupId>pro.verron.asciidoc</groupId>
-    <artifactId>asciidoc-docx</artifactId>
-    <version>${project.version}</version>
-</dependency>
-----
+Maven coordinates: `pro.verron.asciidoc:asciidoc-docx` (use the latest published version).
 
 == Documentation
 
-For more information, visit the {docs}[Official Documentation].
+{docs}[Official Documentation]
 
 == Author
 

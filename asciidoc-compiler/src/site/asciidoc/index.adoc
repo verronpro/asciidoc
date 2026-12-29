@@ -1,1 +1,43 @@
-include::../../../README.adoc[]
+= AsciiDoc Compiler
+
+A static, Docx4J-free facade for parsing, HTML/SVG rendering and Batik-backed PNG
+export of AsciiDoc fragments.
+
+xref:getting-started.adoc[Get started] xref:features.adoc[Features]
+
+`pro.verron.asciidoc:asciidoc-compiler` · MIT License · link:../index.html[All modules]
+
+== Why this module exists
+
+Applications that only need to render AsciiDoc to HTML, SVG or PNG should not have to
+pull in a Docx4J version just to get a convenient entry point. Until 4.1.0 the compiler
+also exposed DOCX methods, which leaked Docx4J into every consumer — including
+`asciidoc-preview`. Those methods moved to the per-flavor `DocxCompiler` facades in
+`asciidoc-docx` and `asciidoc-docx17` (link:../adr/002-flavor-agnostic-docx-conversion.html[ADR 002]).
+
+Compared with its siblings, this module is the *convenience layer* over core and
+converters plus rasterization; it is not a DOCX converter.
+
+== What it does
+
+All methods on `AsciiDocCompiler` are static (the constructor is private):
+
+* *Parsing and text*: `toModel(String)`, `toAsciidoc(AsciiDocModel[, boolean])`.
+* *Vector/HTML*: `toSvg(...)` and `toHtml(...)` from a model, string or stream.
+* *Rasterization*: `toImage(String, Path)` writes a 96 DPI PNG; `saveSvgAsImage(...)`
+  overloads accept DPI, background `Color` or Batik `TranscodingHints`.
+* *Dependencies*: `asciidoc-core`, `asciidoc-converters`, `batik-transcoder` and
+  `batik-codec` — no Docx4J, no AsciidoctorJ.
+
+[source,java]
+----
+AsciiDocModel model = AsciiDocCompiler.toModel(source);
+AsciiDocCompiler.toImage(source, Path.of("preview.png"));
+----
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the dependency and export an image.
+* xref:features.adoc[Features] — the static API and rasterization options.
+* xref:examples.adoc[Examples] — HTML, SVG and PNG snippets.
+

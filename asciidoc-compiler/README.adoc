@@ -1,42 +1,41 @@
 // suppress inspection "AsciiDocLinkResolve" for whole file
-:ghos: https://github.com/verronpro/asciidoc
 :docs: https://asciidoc.verron.pro/asciidoc-compiler
 :blog: https://verron.pro
 
 = AsciiDoc Compiler
 
-The `asciidoc-compiler` module provides a high-level facade for all AsciiDoc operations.
-It includes PNG export utilities powered by Apache Batik, allowing for easy conversion of AsciiDoc content to image formats.
+A static, Docx4J-free facade for parsing, HTML/SVG rendering and Batik-backed PNG
+export of AsciiDoc fragments.
 
-== Key Features
+== Why this module exists
 
-* **Unified API**: `AsciiDocCompiler` provides a single entry point for common operations.
-* **Image Export**: Built-in support for compiling AsciiDoc directly to SVG or PNG.
-* **Customization**: Support for different DPI settings and themes.
-* **Integration**: Combines functionality from core, converters, and docx modules.
+Applications that only need to render AsciiDoc to HTML, SVG or PNG should not be forced
+to add a Docx4J version. Until 4.1.0 this module also exposed DOCX methods, which
+leaked Docx4J into every consumer; those entry points moved to the per-flavor
+`DocxCompiler` facades in `asciidoc-docx` and `asciidoc-docx17`.
 
-== Quick Start
+== What it does
+
+All methods on `AsciiDocCompiler` are static (its constructor is private):
+
+* `toModel(String)`, `toAsciidoc(AsciiDocModel[, boolean])`
+* `toSvg(...)` and `toHtml(...)` from a model, string or stream
+* `toImage(String, Path)` (PNG at 96 DPI) and `saveSvgAsImage(...)` overloads accepting
+  DPI, background `Color` or Batik `TranscodingHints`
 
 [source,java]
 ----
-AsciiDocCompiler compiler = new AsciiDocCompiler();
-Path pngPath = compiler.compileToPng("source.adoc", "output.png", 300, Theme.WORD);
+AsciiDocModel model = AsciiDocCompiler.toModel(source);
+AsciiDocCompiler.toImage(source, Path.of("preview.png"));
 ----
 
-== Maven Coordinates
-
-[source,xml]
-----
-<dependency>
-    <groupId>pro.verron.asciidoc</groupId>
-    <artifactId>asciidoc-compiler</artifactId>
-    <version>${project.version}</version>
-</dependency>
-----
+Dependencies: `asciidoc-core`, `asciidoc-converters`, `batik-transcoder` and
+`batik-codec` — no Docx4J, no AsciidoctorJ. Maven coordinates:
+`pro.verron.asciidoc:asciidoc-compiler` (use the latest published version).
 
 == Documentation
 
-For more information, visit the {docs}[Official Documentation].
+{docs}[Official Documentation]
 
 == Author
 

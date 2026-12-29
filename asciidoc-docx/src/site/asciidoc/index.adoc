@@ -1,1 +1,39 @@
-include::../../../README.adoc[]
+= AsciiDoc DOCX (Docx4J 11)
+
+Bidirectional AsciiDoc ↔ WordprocessingML conversion compiled against Docx4J 11, exposed
+through the `DocxCompiler` facade.
+
+xref:getting-started.adoc[Get started] xref:features.adoc[Features]
+
+`pro.verron.asciidoc:asciidoc-docx` · MIT License · link:../index.html[All modules]
+
+== Why this module exists
+
+WordprocessingML objects are tied to a specific Docx4J version: Docx4J 11 and 17 share
+class names but use different JAXB artifacts and JPMS module names
+(`org.docx4j.openxml_objects` vs `org.docx4j.generated_objects`). This artifact is the
+Docx4J 11 flavor of the shared DOCX converters, authored once in the internal
+`asciidoc-docx-sources` module and compiled here with `build-helper-maven-plugin`.
+
+If your application is pinned to Docx4J 11, depend on `asciidoc-docx`; if it uses Docx4J
+17.3.8, depend on `asciidoc-docx17` instead. Pick *exactly one* flavor on the classpath.
+DOCX conversion is not part of `asciidoc-compiler` since 4.1.0 — see
+link:../adr/002-flavor-agnostic-docx-conversion.html[ADR 002].
+
+== What it does
+
+* *Facade*: `DocxCompiler.toDocx(...)`, `toModel(WordprocessingMLPackage)` and
+  `toAsciidoc(WordprocessingMLPackage)` carry the Docx4J-typed entry points.
+* *Direct converters*: `AsciiDocToDocx.apply(AsciiDocModel)` returns a
+  `WordprocessingMLPackage`; `DocxToAsciiDoc.apply(...)` converts back to a model.
+* *Word structures*: headings, lists, nested tables, comments with text anchors,
+  headers and footers, footnotes and endnotes, `[section]` / `[section-properties]`,
+  `AlternateContent` and `pict` elements.
+* *JPMS*: module `pro.verron.asciidoc.docx` opens `pro.verron.asciidoc.docx` for JAXB.
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the flavor and convert a document.
+* xref:features.adoc[Features] — supported WordprocessingML mappings.
+* xref:examples.adoc[Examples] — round-trip conversion snippets.
+

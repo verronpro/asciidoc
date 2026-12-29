@@ -1,38 +1,35 @@
 = Features
 
-`asciidoc-compiler` provides a high-level facade for all AsciiDoc operations. It wraps
-the lower-level modules behind a single entry point and adds image export powered by
-Apache Batik.
+`asciidoc-compiler` is a static, Docx4J-free convenience facade over `asciidoc-core`,
+`asciidoc-converters` and Apache Batik.
 
-== Unified API
+== Static API
 
-`AsciiDocCompiler` is the single entry point for common operations, so callers do not
-need to wire up `asciidoc-core`, `asciidoc-converters`, and `asciidoc-docx` themselves.
+`AsciiDocCompiler` cannot be instantiated. Its methods cover the common operations:
+
+* `toModel(String)` — parse AsciiDoc into an `AsciiDocModel`.
+* `toSvg(String)` / `toSvg(InputStream)` / `toSvg(AsciiDocModel)` — render themed SVG.
+* `toHtml(String)` / `toHtml(AsciiDocModel)` — render a full HTML document.
+* `toAsciidoc(AsciiDocModel[, boolean skipComments])` — serialize a model back to text.
 
 == Image export
 
-* Compiles AsciiDoc directly to **PNG** or **SVG**.
-* Powered by Apache Batik, so no external rendering tool is required.
+* `toImage(String asciidoc, Path path)` — convert AsciiDoc to a 96 DPI PNG.
+* `saveSvgAsImage(String svg, Path path)` — rasterize an SVG string to PNG.
+* `saveSvgAsImage(String svg, Path path, int dpi, Color background)` and
+  `saveSvgAsImage(String svg, Path path, TranscodingHints hints)` — control resolution
+  and Batik transcoding.
 
-== Customization
+Themes (`word`, `gdocs`, `libre`, `none`) live in `asciidoc-converters` and are applied
+through the model's `theme` attribute rather than a compiler-side `Theme` argument.
 
-* **DPI**: control output resolution (e.g. `300` for print-quality PNG).
-* **Theme**: choose the target editor look — `Theme.WORD`, and the other editor themes
-  supported across the family.
+== What it does not do
 
-== Integration
-
-The compiler combines functionality from the `asciidoc-core` (model/parsing),
-`asciidoc-converters` (HTML/SVG/Text), and `asciidoc-docx` (Word) modules, exposing them
-through one facade.
-
-== Limitations
-
-* The compiler reuses the same lightweight parser as `asciidoc-core`; it is not a full
-  AsciiDoc implementation, so very complex documents may not round-trip perfectly.
+Since 4.1.0 the compiler has no DOCX entry points and no Docx4J dependency; those live
+on the per-flavor `DocxCompiler` in `asciidoc-docx` and `asciidoc-docx17`. See
+link:../adr/002-flavor-agnostic-docx-conversion.html[ADR 002].
 
 == Related modules
 
-* xref:index.adoc[AsciiDoc Core] — the data model and parser the compiler builds on.
-* `asciidoc-converters` — the rendering the compiler delegates to.
-* `asciidoc-docx` — the Word integration the compiler delegates to.
+* xref:index.adoc[AsciiDoc Compiler] — the module overview.
+* `asciidoc-core` — model and parser; `asciidoc-converters` — HTML/text/SVG renderers.

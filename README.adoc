@@ -4,77 +4,38 @@
 :docs: https://asciidoc.verron.pro
 :blog: https://verron.pro
 
-= AsciiDoc Modules for Office-stamper
+= AsciiDoc Tools
 
 image:{wrkf}/integrate-os.yml/badge.svg[Build Status,link={wrkf}/integrate-os.yml]
 image:{wrkf}/pages.yml/badge.svg[Build Status,link={wrkf}/pages.yml]
 
-== Introduction
+== What this repository is
 
-This project provides a suite of modules for handling AsciiDoc content within the Office-stamper ecosystem.
-It enables bidirectional conversion between AsciiDoc and DOCX, as well as high-quality rendering to HTML, SVG, and PNG.
-
-It is designed to be used as a set of libraries to integrate AsciiDoc processing into Java applications, especially those using Office-stamper for document generation.
-
-== Key Features
-
-* **Bidirectional DOCX Conversion**: Convert AsciiDoc to DOCX and vice versa (with support for `AlternateContent` and `pict` elements).
-* **Multi-section Documents**: A standalone `[section]` marker ends a document section; headers and footers declared per section inherit the previous section's ones like Word's "Link to Previous".
-* **Lightweight Rendering**: Render AsciiDoc to HTML, SVG, and Text without needing a full Asciidoctor installation.
-* **Compiler API**: High-level API for complex conversion tasks and PNG export.
-* **Documentation Previews**: AsciidoctorJ extension for embedding previews in your own documentation.
-* **Modular Architecture**: Use only the components you need (requires Java 25).
-* **Rich Iconography**: Built-in support for SVG icons.
+A modular, Java 25 toolkit for parsing a practical subset of AsciiDoc and turning it into
+HTML, SVG, PNG, text or WordprocessingML — built for document generation, not as a
+replacement for Asciidoctor. The root artifact is a POM aggregator; it publishes no jar.
 
 == Modules
 
-This repository is structured into several modules:
+* {docs}/asciidoc-core[`asciidoc-core`] — immutable model and hand-written parser.
+* {docs}/asciidoc-converters[`asciidoc-converters`] — HTML, text and themed SVG renderers.
+* {docs}/asciidoc-compiler[`asciidoc-compiler`] — static, Docx4J-free facade with Batik PNG export.
+* {docs}/asciidoc-docx[`asciidoc-docx`] — DOCX integration on Docx4J 11; use
+  `asciidoc-docx17` for Docx4J 17.3.8 (pick exactly one flavor).
+* {docs}/asciidoc-preview[`asciidoc-preview`] — `preview::[]` macro for AsciidoctorJ.
 
-* {docs}/asciidoc-core[Core] – Foundation data model and parsing logic.
-* {docs}/asciidoc-converters[Converters] – Lightweight rendering to HTML, SVG, and Text.
-* {docs}/asciidoc-docx[DOCX] – Conversion between AsciiDoc and Microsoft Word (DOCX).
-* {docs}/asciidoc-compiler[Compiler] – High-level API and PNG export utilities.
-* {docs}/asciidoc-preview[Preview] – AsciidoctorJ extension for embedding previews.
+`asciidoc-docx-sources` is an internal, never-published module holding the flavor-neutral
+DOCX sources compiled into both DOCX artifacts.
 
-== Architecture
+== Architecture note
 
-[mermaid]
-----
-graph TD
-    subgraph AsciiDoc Parent
-        core[asciidoc-core]
-        conv[asciidoc-converters]
-        src["asciidoc-docx-sources<br/>(flavor-neutral, never published)"]
-        docx11["asciidoc-docx<br/>(docx4j 11)"]
-        docx17["asciidoc-docx17<br/>(docx4j 17)"]
-        comp["asciidoc-compiler<br/>(docx-free)"]
-        ext[asciidoc-preview]
-    end
-
-    conv --> core
-    src --> core
-    docx11 --> core
-    docx11 --> conv
-    docx17 --> core
-    docx17 --> conv
-    comp --> core
-    comp --> conv
-    ext --> comp
-----
-
-The DOCX converters are authored once in `asciidoc-docx-sources` and compiled
-twice — once per docx4j flavor — by `build-helper-maven-plugin add-source`.
-Pick exactly one flavor artifact: `asciidoc-docx` (docx4j 11) or
-`asciidoc-docx17` (docx4j 17). Both expose the same fully-qualified
-`pro.verron.asciidoc.docx.DocxCompiler` facade carrying the docx4j-typed
-entry points (`toDocx`, `toModel(WordprocessingMLPackage)`,
-`toAsciidoc(WordprocessingMLPackage)`) that used to live on
-`AsciiDocCompiler`. The compiler itself is docx4j-free since 4.1.0; see
+Since 4.1.0 `asciidoc-compiler` is Docx4J-free; DOCX-typed entry points live on the
+per-flavor `DocxCompiler` facade (`toDocx`, `toModel`, `toAsciidoc`). See
 link:adr/002-flavor-agnostic-docx-conversion.adoc[ADR 002].
 
 == Documentation
 
-A comprehensive documentation is available at {docs}[{docs}].
+{docs}[{docs}]
 
 == Author
 

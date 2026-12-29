@@ -1,41 +1,39 @@
 // suppress inspection "AsciiDocLinkResolve" for whole file
-:ghos: https://github.com/verronpro/asciidoc
 :docs: https://asciidoc.verron.pro/asciidoc-converters
 :blog: https://verron.pro
 
 = AsciiDoc Converters
 
-The `asciidoc-converters` module provides lightweight converters from the `AsciiDocModel` to various text-based and vector formats.
+Renderers from `AsciiDocModel` to HTML, plain text and themed SVG — no Docx4J, no
+Asciidoctor, no Batik.
 
-== Key Features
+== Why this module exists
 
-* **HTML Converter**: `AsciiDocToHtml` converts the model to basic HTML spans.
-* **Text Converter**: `AsciiDocToText` converts the model to plain text.
-* **SVG Converter**: `AsciiDocToSvg` converts the model to SVG, with support for different editor themes (Word, Google Docs, LibreOffice).
+Different consumers need different views of the same parsed document: HTML for pages,
+plain text for diffs or indexing, and themed SVG for editor previews. This module owns
+those three renderers and their shared visual theming.
 
-== Quick Start
+== What it does
+
+* `AsciiDocToHtml.apply(AsciiDocModel)` emits a complete HTML document.
+* `AsciiDocToText` emits plain text; pass `true` to skip comment blocks.
+* `AsciiDocToSvg.apply(AsciiDocModel)` renders SVG using AWT font metrics and bundled
+  icons, with `Theme` values `NONE`, `WORD`, `GDOCS` and `LIBRE` (model attribute values
+  `word`, `gdocs`, `libre`).
 
 [source,java]
 ----
-AsciiDocModel model = ...;
-AsciiDocToHtml converter = new AsciiDocToHtml();
-String html = converter.convert(model);
+AsciiDocModel model = AsciiDocParser.parse("Some *bold* text");
+String html = new AsciiDocToHtml().apply(model);
+String svg = new AsciiDocToSvg().apply(model);
 ----
 
-== Maven Coordinates
-
-[source,xml]
-----
-<dependency>
-    <groupId>pro.verron.asciidoc</groupId>
-    <artifactId>asciidoc-converters</artifactId>
-    <version>${project.version}</version>
-</dependency>
-----
+Requires `java.desktop` for font measurement. Maven coordinates:
+`pro.verron.asciidoc:asciidoc-converters` (use the latest published version).
 
 == Documentation
 
-For more information, visit the {docs}[Official Documentation].
+{docs}[Official Documentation]
 
 == Author
 

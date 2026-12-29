@@ -1,37 +1,41 @@
 = Examples
 
-Practical snippets for `asciidoc-compiler`. All examples use the `AsciiDocCompiler`
-facade.
+Practical snippets for the static `AsciiDocCompiler` facade.
 
-== Compile to PNG
+== Parse and render
 
 [source,java]
 ----
 import pro.verron.asciidoc.compiler.AsciiDocCompiler;
-import pro.verron.asciidoc.compiler.Theme;
+import pro.verron.asciidoc.core.AsciiDocModel;
 
-AsciiDocCompiler compiler = new AsciiDocCompiler();
-Path pngPath = compiler.compileToPng("source.adoc", "output.png", 300, Theme.WORD);
+String source = "Some *bold* text";
+AsciiDocModel model = AsciiDocCompiler.toModel(source);
+String html = AsciiDocCompiler.toHtml(model);
+String svg = AsciiDocCompiler.toSvg(model);
 ----
 
-== Compile to SVG
-
-The same facade can emit vector output instead of a raster image:
+== Export to PNG
 
 [source,java]
 ----
-Path svgPath = compiler.compileToSvg("source.adoc", "output.svg", Theme.GOOGLE_DOCS);
+import java.nio.file.Path;
+
+AsciiDocCompiler.toImage(source, Path.of("output.png"));
 ----
 
-== Higher DPI for print
+== Higher DPI from an SVG string
 
 [source,java]
 ----
-// 600 DPI for print-quality output
-Path printPath = compiler.compileToPng("poster.adoc", "poster.png", 600, Theme.LIBREOFFICE);
+import java.awt.Color;
+import java.nio.file.Path;
+
+String svg = AsciiDocCompiler.toSvg(source);
+AsciiDocCompiler.saveSvgAsImage(svg, Path.of("poster.png"), 300, Color.WHITE);
 ----
 
 == Next steps
 
-* xref:getting-started.adoc[Getting Started] — install and run your first compile.
-* xref:features.adoc[Features] — the unified API, image export, and theming in detail.
+* xref:getting-started.adoc[Getting Started] — add the dependency and export an image.
+* xref:features.adoc[Features] — the full static API and rasterization options.

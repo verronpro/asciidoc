@@ -1,1 +1,44 @@
-include::../../../README.adoc[]
+= AsciiDoc Converters
+
+Renderers from `AsciiDocModel` to HTML, plain text and themed SVG — no Docx4J, no
+Asciidoctor, no Batik.
+
+xref:getting-started.adoc[Get started] xref:features.adoc[Features]
+
+`pro.verron.asciidoc:asciidoc-converters` · MIT License · link:../index.html[All modules]
+
+== Why this module exists
+
+Different consumers want different outputs from the same parsed document: a documentation
+page needs HTML, a diff or search index needs plain text, and a preview needs an SVG that
+resembles a word processor. This module owns those three renderers and the visual theming
+they share, so `asciidoc-compiler` and `asciidoc-preview` can reuse them without
+duplicating layout code.
+
+Unlike `asciidoc-core` it does not parse AsciiDoc; unlike `asciidoc-docx` it does not
+produce WordprocessingML; unlike `asciidoc-compiler` it does not rasterize to PNG.
+
+== What it does
+
+* *`AsciiDocToHtml`* — emits a complete HTML document from the model.
+* *`AsciiDocToText`* — emits plain text, optionally skipping comment blocks via
+  `new AsciiDocToText(true)`.
+* *`AsciiDocToSvg`* — renders themed SVG using AWT font metrics and bundled icons;
+  `Theme` offers `NONE`, `WORD`, `GDOCS` and `LIBRE` (model attribute values `word`,
+  `gdocs`, `libre`), with `WORD` as default.
+* *Requires* `java.desktop` for font measurement; see
+  link:../font-requirements.html[Font Requirements] in the parent documentation.
+
+[source,java]
+----
+AsciiDocModel model = AsciiDocParser.parse("Some *bold* text");
+String html = new AsciiDocToHtml().apply(model);
+String svg = new AsciiDocToSvg().apply(model);
+----
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the dependency and run a converter.
+* xref:features.adoc[Features] — the three converters, themes, and icon support.
+* xref:examples.adoc[Examples] — HTML, text and SVG output snippets.
+

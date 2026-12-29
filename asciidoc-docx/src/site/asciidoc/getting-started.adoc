@@ -29,19 +29,20 @@ cd asciidoc/asciidoc-docx
 mvn install
 ----
 
-== Convert your first model to DOCX runs
+== Convert your first model to a WordprocessingML package
 
 [source,java]
 ----
-import pro.verron.asciidoc.core.AsciiDocParser;
+import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
 import pro.verron.asciidoc.core.AsciiDocModel;
-import pro.verron.asciidoc.docx.AsciiDocToDocx;
+import pro.verron.asciidoc.docx.DocxCompiler;
 
-AsciiDocModel model = new AsciiDocParser().parse("Some *bold* text");
-List<Object> runs = new AsciiDocToDocx().convert(model);
+AsciiDocModel model = DocxCompiler.toModel("Some *bold* text");
+WordprocessingMLPackage document = DocxCompiler.toDocx(model);
 ----
 
-The result is a list of Docx4J `R` (Run) objects you can place into a Word document.
+`AsciiDocToDocx.apply(AsciiDocModel)` returns a full `WordprocessingMLPackage`;
+`DocxToAsciiDoc.apply(WordprocessingMLPackage)` converts back to an `AsciiDocModel`.
 
 == Where to go next
 

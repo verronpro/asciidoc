@@ -5,21 +5,22 @@ editor-simulated previews of AsciiDoc templates into documentation.
 
 == `preview::[]` macro
 
-Automatically renders and embeds PNG previews of AsciiDoc files directly in your
-generated docs, so readers see how a template will look in a real word processor.
+Renders and embeds PNG (or SVG) previews of AsciiDoc files directly in your generated
+docs, so readers see how a template will look in a real word processor.
 
 == Theming
 
 Supports `theme`, `format`, and `dpi` attributes for consistent previews:
 
-* `theme`: target editor look (`word`, `google-docs`, `libreoffice`).
-* `format`: output image format.
-* `dpi`: render resolution.
+* `theme`: target editor look (`word` by default, also `gdocs`, `libre`, `none`).
+* `format`: `png` (default) or `svg`.
+* `dpi`: render resolution (96 by default).
 
 == Caching
 
-An intelligent caching system only regenerates images when the source file changes, so
-repeated builds stay fast.
+Regenerates an image only when the output is missing or older than the source file.
+Changing `theme` or `dpi` produces a new `<base>-<theme>-<dpi>.<format>` filename rather
+than overwriting an existing one.
 
 == Easy integration
 

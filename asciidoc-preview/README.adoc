@@ -1,18 +1,19 @@
 // suppress inspection "AsciiDocLinkResolve" for whole file
-:ghos: https://github.com/verronpro/asciidoc
 :docs: https://asciidoc.verron.pro/asciidoc-preview
 :blog: https://verron.pro
 
 = AsciiDoc Preview Extension
 
-The `asciidoc-preview` module provides an AsciidoctorJ block macro extension to embed editor-simulated previews of AsciiDoc templates into documentation.
+The `preview::[]` AsciidoctorJ block macro that embeds editor-simulated previews of
+AsciiDoc template files into documentation sites.
 
-== Key Features
+== Why this module exists
 
-* **`preview::[]` Macro**: Automatically renders and embeds PNG previews of AsciiDoc files.
-* **Theming**: Supports `theme`, `format`, and `dpi` attributes for consistent previews.
-* **Caching**: Intelligent caching system that only regenerates images when the source file changes.
-* **Easy Integration**: SPI discovery for automatic registration with AsciidoctorJ.
+Documentation for template syntax is easier to read when each snippet is accompanied by
+an image of how it renders in Word, Google Docs or LibreOffice — without maintaining
+screenshots by hand. This is the only AsciiDoc Tools module that integrates with
+Asciidoctor: `AsciiDocPreviewExtensionRegistry` registers `AsciiDocPreviewBlockMacro`
+through `META-INF/services`, so adding the jar activates the macro.
 
 == Usage in AsciiDoc
 
@@ -21,20 +22,18 @@ The `asciidoc-preview` module provides an AsciidoctorJ block macro extension to 
 preview::my-template.adoc[theme=word, dpi=300]
 ----
 
-== Maven Coordinates
+* Target is resolved relative to `docdir`.
+* `theme` defaults to `word` (`gdocs`, `libre`, `none` also available); `format` defaults
+  to `png` (`svg` is supported); `dpi` defaults to 96.
+* Output is `<base>-<theme>-<dpi>.<format>` under `imagesoutdir`, `outdir` or `docdir`,
+  regenerated only when missing or older than the source file.
 
-[source,xml]
-----
-<dependency>
-    <groupId>pro.verron.asciidoc</groupId>
-    <artifactId>asciidoc-preview</artifactId>
-    <version>${project.version}</version>
-</dependency>
-----
+Maven coordinates: `pro.verron.asciidoc:asciidoc-preview` (use the latest published
+version).
 
 == Documentation
 
-For more information, visit the {docs}[Official Documentation].
+{docs}[Official Documentation]
 
 == Author
 

@@ -1,41 +1,42 @@
 // suppress inspection "AsciiDocLinkResolve" for whole file
-:ghos: https://github.com/verronpro/asciidoc
 :docs: https://asciidoc.verron.pro/asciidoc-core
 :blog: https://verron.pro
 
 = AsciiDoc Core
 
-The `asciidoc-core` module provides the foundational data model and parsing logic for AsciiDoc integration.
-It is designed to be lightweight and efficient, focusing on the core structures needed for bidirectional conversion.
+The immutable `AsciiDocModel` and its parser: the single place where raw AsciiDoc text
+becomes structured blocks, inlines, attributes and comments for every other AsciiDoc
+Tools module.
 
-== Key Features
+== Why this module exists
 
-* **Data Model**: `AsciiDocModel` provides a structured representation of AsciiDoc content, including comments and different document parts.
-* **Regex-based Parser**: `AsciiDocParser` allows for fast extraction of model components from raw AsciiDoc text.
-* **Lightweight**: Minimal dependencies, ensuring it can be easily integrated into various environments.
+Converters and DOCX adapters all need the same representation of a document. Keeping the
+model and parser in an artifact whose only compile dependency is `org.jspecify` lets them
+share one representation without pulling in Docx4J, Batik or Asciidoctor.
 
-== Quick Start
+It is not a full Asciidoctor parser: includes, conditionals, attribute substitutions and
+full macro evaluation are out of scope.
+
+== What it does
+
+* `AsciiDocParser.parse(String)` (and `apply(String)`) returns an `AsciiDocModel` with
+  `getBlocks()`, `getAttributes()` and `getAttribute(...)`.
+* A hand-written line/stack scanner builds sealed `Block` and `Inline` hierarchies,
+  covering headings, paragraphs, lists, tables, quotes, code, images, macros, comments
+  and `[section]` breaks.
+* `:attribute:` declarations are collected on the model.
 
 [source,java]
 ----
-AsciiDocParser parser = new AsciiDocParser();
-AsciiDocModel model = parser.parse("Some *bold* text");
+AsciiDocModel model = AsciiDocParser.parse("Some *bold* text");
+List<Block> blocks = model.getBlocks();
 ----
 
-== Maven Coordinates
-
-[source,xml]
-----
-<dependency>
-    <groupId>pro.verron.asciidoc</groupId>
-    <artifactId>asciidoc-core</artifactId>
-    <version>${project.version}</version>
-</dependency>
-----
+Maven coordinates: `pro.verron.asciidoc:asciidoc-core` (use the latest published version).
 
 == Documentation
 
-For more information, visit the {docs}[Official Documentation].
+{docs}[Official Documentation]
 
 == Author
 

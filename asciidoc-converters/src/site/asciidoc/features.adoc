@@ -6,7 +6,7 @@ installation.
 
 == HTML converter
 
-`AsciiDocToHtml` converts the model to basic HTML spans, preserving inline markup.
+`AsciiDocToHtml` converts the model to a complete HTML document, preserving inline markup.
 
 == Text converter
 
@@ -17,9 +17,10 @@ where markup should be stripped.
 
 `AsciiDocToSvg` converts the model to SVG, with support for different editor themes:
 
-* `Theme.WORD` — Microsoft Word look.
-* `Theme.GOOGLE_DOCS` — Google Docs look.
-* `Theme.LIBREOFFICE` — LibreOffice Writer look.
+* `Theme.WORD` — Microsoft Word look (default).
+* `Theme.GDOCS` — Google Docs look.
+* `Theme.LIBRE` — LibreOffice Writer look.
+* `Theme.NONE` — unthemed output.
 
 == Design goals
 

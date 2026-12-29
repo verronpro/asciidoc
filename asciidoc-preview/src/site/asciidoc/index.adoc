@@ -1,1 +1,42 @@
-include::../../../README.adoc[]
+= AsciiDoc Preview Extension
+
+The `preview::[]` AsciidoctorJ block macro that embeds editor-simulated previews of
+AsciiDoc template files into documentation sites.
+
+xref:getting-started.adoc[Get started] xref:features.adoc[Features]
+
+`pro.verron.asciidoc:asciidoc-preview` · MIT License · link:../index.html[All modules]
+
+== Why this module exists
+
+Documentation for template syntax is much easier to read when each snippet is accompanied
+by an image of how it renders in Word, Google Docs or LibreOffice — without maintaining
+screenshots by hand. This module is the only one in AsciiDoc Tools that integrates with
+Asciidoctor: `AsciiDocPreviewExtensionRegistry` registers `AsciiDocPreviewBlockMacro` via
+the `ExtensionRegistry` service file, so adding the jar to an AsciidoctorJ build is
+enough to activate the macro.
+
+The other modules are plain Java libraries; this one consumes `asciidoc-compiler` and
+Batik to generate PNG or SVG assets at documentation build time.
+
+== What it does
+
+[source,asciidoc]
+----
+preview::my-template.adoc[theme=word, dpi=300]
+----
+
+* *Target* is resolved relative to `docdir`; a missing file produces an error paragraph.
+* *Attributes*: `theme` (`word` by default, also `gdocs`/`libre`/`none`), `format`
+  (`png` by default, or `svg`) and `dpi` (96 by default).
+* *Output*: writes `<base>-<theme>-<dpi>.<format>` under `imagesoutdir`, `outdir` or
+  `docdir`, then returns an Asciidoctor image block.
+* *Caching*: regenerates only when the output is missing or older than the source
+  (changing theme or DPI selects a new filename rather than overwriting).
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the extension to AsciidoctorJ.
+* xref:features.adoc[Features] — macro attributes, themes and caching.
+* xref:examples.adoc[Examples] — preview scenes for different editors.
+

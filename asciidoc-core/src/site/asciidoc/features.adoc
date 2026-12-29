@@ -12,8 +12,9 @@ downstream modules can read or rewrite AsciiDoc without re-parsing raw text.
 
 == Parser
 
-`AsciiDocParser` extracts `AsciiDocModel` components from raw AsciiDoc text using a
-regex-based approach. This keeps the parser fast and dependency-free for the common
+`AsciiDocParser` extracts `AsciiDocModel` components from raw AsciiDoc text with a
+hand-written line/stack scanner, collecting `:attribute:` declarations, headings, lists,
+tables, blocks, comments and `[section]` breaks. It stays dependency-free for the common
 case, at the cost of not implementing the full AsciiDoc grammar.
 
 [source,java]
